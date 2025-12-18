@@ -1,0 +1,198 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Red Hat Text", sans-serif;
+  font-weight: 700;
+}
+
+body {
+  background-image: url("../images/bg-stars.svg"),
+    url("../images/pattern-hills.svg");
+  background-repeat: repeat, no-repeat;
+  background-position: top, bottom;
+  background-size: auto, contain;
+  background-color: #231d2b;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+}
+
+.title {
+  color: hsl(0, 0%, 95%);
+  letter-spacing: 6px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.cards-container {
+  display: flex;
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.box {
+  width: 150px;
+  height: 150px;
+  background: hsl(236, 21%, 26%);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: hsl(345, 95%, 68%);
+  box-shadow: 0 10px 0 hsl(234, 17%, 12%);
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: hsl(240, 22%, 17%);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at left center,
+      #231d2b 8px,
+      transparent 8px
+    ),
+    radial-gradient(circle at right center, #231d2b 8px, transparent 9px);
+  z-index: 3;
+}
+
+.num {
+  font-size: 64px;
+  position: relative;
+  z-index: 2;
+}
+
+.num::after {
+  content: "";
+  position: absolute;
+  right: -83px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: #231d2b;
+  border-radius: 50%;
+}
+
+#openModal {
+  background: hsl(345, 95%, 68%);
+  color: hsl(0, 0%, 95%);
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 22px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+#openModal:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+#openModal:active {
+  transform: translateY(3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none; /* É PARA ESCONDER?????? */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 2rem;
+  gap: 1.5rem;
+
+  background: var(--color-bg-modal);
+  color: white;
+  text-align: center;
+
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.modal-content h2 {
+  margin-bottom: 16px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  border: none;
+}
+
+.modal-content button {
+  background: hsl(345, 95%, 68%);
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: hsl(237, 18%, 59%);
+}
+
+.social-icon {
+  margin-top: 40px;
+  display: flex;
+  gap: 16px;
+}
+
+.social-icon path {
+  fill: hsl(237, 18%, 59%);
+  transition: fill 0.3s ease;
+}
+
+.social-icon a:hover path {
+  fill: hsl(345, 95%, 68%);
+}

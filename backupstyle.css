@@ -1,0 +1,119 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Red Hat Text", sans-serif;
+  font-weight: 700;
+}
+
+body {
+  background-image: url("../images/bg-stars.svg"),
+    url("../images/pattern-hills.svg");
+  background-repeat: repeat, no-repeat;
+  background-position: top, bottom;
+  background-size: auto, contain;
+  background-color: #231d2b;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+}
+
+.title {
+  color: hsl(0, 0%, 95%);
+  letter-spacing: 6px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.cards-container {
+  display: flex;
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.box {
+  width: 150px;
+  height: 150px;
+  background: hsl(236, 21%, 26%);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: hsl(345, 95%, 68%);
+  box-shadow: 0 10px 0 hsl(234, 17%, 12%);
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: hsl(240, 22%, 17%);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at left center,
+      #231d2b 8px,
+      transparent 8px
+    ),
+    radial-gradient(circle at right center, #231d2b 8px, transparent 9px);
+  z-index: 3;
+}
+
+.num {
+  font-size: 64px;
+  position: relative;
+  z-index: 2;
+}
+
+.num::after {
+  content: "";
+  position: absolute;
+  right: -83px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: #231d2b;
+  border-radius: 50%;
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: hsl(237, 18%, 59%);
+}
+
+.social-icon {
+  margin-top: 40px;
+  display: flex;
+  gap: 16px;
+}
+
+.social-icon path {
+  fill: hsl(237, 18%, 59%);
+  transition: fill 0.3s ease;
+}
+
+.social-icon a:hover path {
+  fill: hsl(345, 95%, 68%);
+}
